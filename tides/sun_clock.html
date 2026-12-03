@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tide tracker</title>
+</head>
+<style>
+  body {
+    font-family: sans-serif, Istok Web;
+  
+    background-color: #e0f7fa;
+    margin: 0;
+    padding: 0;
+  }
+  h1 {
+    color: #000000;
+    text-transform: uppercase;
+  }
+
+  #tide-container {
+    position: relative;
+    width: 100%;
+    max-width: 960px;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+  }
+
+  #tide-container video {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+  }
+
+
+
+  #clock {
+    position: absolute;
+    z-index: 3;
+    top: 20%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap:10px;
+    color: #000;
+    font-size: 20px;
+
+    font-variant-numeric: tabular-nums;
+  }
+
+    .clock-hours,
+    .clock-minutes {
+      position: static;
+    }
+
+
+</style>
+<body>
+  <div id="tide-container">
+
+<map name="image-map">
+    <area target="_self" alt="sun_clock" title="sun_clock" href="tide_tracker.html" coords="428,311,181" shape="circle">
+</map>
+    <div id="clock" aria-label="Pacific time">
+      <div id="clock-hours" class="clock-hours">00</div>
+      <div id="clock-minutes" class="clock-minutes">00</div>
+    </div>
+
+      <video id="sun_clock" src="sun_clock.mp4" aria-label="Sun clock" autoplay muted loop playsinline></video>
+ 
+      <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" usemap="#image-map" width="960" height="540" style="position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; opacity: 0;">
+        <map name="image-map">
+            <area target="_self" alt="sun_clock" title="sun_clock" href="tide_tracker.html" coords="428,311,181" shape="circle">
+        </map>
+    </div>
+</body>
+<script>
+const hoursDisplay = document.getElementById("clock-hours");
+const minutesDisplay = document.getElementById("clock-minutes");
+const logOutput = document.getElementById("log-output");
+
+function updateClock() {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Los_Angeles",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23"
+  }).formatToParts(new Date());
+  const hours = parts.find(part => part.type === "hour").value;
+  const minutes = parts.find(part => part.type === "minute").value;
+
+  hoursDisplay.textContent = hours;
+  minutesDisplay.textContent = minutes;
+  logOutput.textContent = `Hours: ${hours}\nMinutes: ${minutes}`;
+}
+setInterval(updateClock, 60000);
+updateClock();
+
+</script>
+</html>
